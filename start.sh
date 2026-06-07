@@ -88,6 +88,11 @@ else
     echo "Skipping permissions check due to NoPermCheck flag"
 fi
 
+tarOpts="-pvcf"
+if [ -z "$QuietBackup" ]; then
+    tarOpts="-pcf"
+fi
+
 # Back up server
 if [ -d "world" ]; then
     if [ -n "$(which pigz)" ]; then
@@ -98,7 +103,7 @@ if [ -d "world" ]; then
         for i in "${ADDR[@]}"; do
             tarArgs+=(--exclude="./$i")
         done
-        tarArgs+=(-pvcf backups/$(date +%Y.%m.%d.%H.%M.%S).tar.gz ./*)
+        tarArgs+=($tarOpts backups/$(date +%Y.%m.%d.%H.%M.%S).tar.gz ./*)
         tar "${tarArgs[@]}"
     else
         echo "Backing up server (single core, pigz not found) to cd minecraft/backups folder"
@@ -108,7 +113,7 @@ if [ -d "world" ]; then
         for i in "${ADDR[@]}"; do
             tarArgs+=(--exclude="./$i")
         done
-        tarArgs+=(-pvcf backups/$(date +%Y.%m.%d.%H.%M.%S).tar.gz ./*)
+        tarArgs+=($tarOpts backups/$(date +%Y.%m.%d.%H.%M.%S).tar.gz ./*)
         tar "${tarArgs[@]}"
     fi
 fi
