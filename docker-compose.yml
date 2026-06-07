@@ -29,6 +29,7 @@ services:
       #NoPermCheck: "Y" # Optional flag to skip permissions check
       #NoViaVersion: "Y" # Optional flag to disable ViaVersion plugin
       #QuietCurl: "Y" # Optional flag to reduce curl log output by suppressing progress meter
+      #QuietBackup: "Y" # Optional flag to reduce backup log output by suppressing file listing
 volumes:
   minecraft:
     driver: local
